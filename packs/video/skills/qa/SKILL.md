@@ -33,8 +33,10 @@ of its time:
 
 ## 3. Sound
 
-You cannot hear it: say so. Check what can be measured: loudness, the waveform against the cue
-list (each cue should land on a visible peak within about two frames), and no clipping.
+You cannot hear it: say so. Measure instead: `python <pack>/tools/sound_probe.py out.mp4 out_sound --tags`
+gives tempo, grid share, classes, notes, card sync against chance and the AudioSet profile;
+compare each with the reference numbers in `STYLE.md`. Also check loudness and clipping.
+Captions that fade out before the beat read as late: swap them on the beat.
 
 ## 4. First-time viewer
 

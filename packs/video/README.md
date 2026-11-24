@@ -12,8 +12,10 @@ For short and long videos made with code (Remotion, three.js), AI generation, or
 
 Agent: `viewer` watches frames as a first-time scroller and names the swipe points.
 
-Tool: `tools/probe.py` measures any video (cuts, motion per second, still stretches, loudness,
-loop seam, contact sheet). The same numbers describe a reference and check our render.
+Tools: `tools/probe.py` measures the picture (cuts, motion per second, still stretches, loudness,
+loop seam, contact sheet); `tools/sound_probe.py` measures the sound (tempo, 16th-grid share,
+event classes, notes and key, silences, AudioSet tags with `--tags`, and sound-to-picture sync
+against chance). The same numbers describe a reference and check our render.
 
 ## Where its rules come from
 
@@ -25,3 +27,5 @@ loop seam, contact sheet). The same numbers describe a reference and check our r
 | −14 LUFS | The platforms' loudness target; the reference measured −14.2 |
 | Original characters only | Trademark risk of a public channel using a well-known mascot's look |
 | You cannot hear: measure loudness and waveforms, and say so | Agents claiming audio was fine without any way to listen |
+| Read 1:1 crops before naming a rendering style | A dithered pixel-art render was described as clay 3D from contact-sheet thumbnails |
+| Measure the edit against the beat | The reference cut one card per bar and its only hard cut on a downbeat; matching that grid took our card sync from 25% to 61% |

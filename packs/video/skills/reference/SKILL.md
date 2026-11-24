@@ -19,10 +19,29 @@ python <pack>/tools/probe.py ref.mp4 ref_probe
 hard cuts, average shot length, motion per second, still stretches over 1.5 s, the loop seam,
 loudness, a 2-fps contact sheet and a waveform.
 
-## 2. Look at it
+Then the sound, which is half the style:
 
-Read `sheet.jpg` (left to right, two frames per second) and `wave.png`. If a moment matters,
-extract it at full size: `ffmpeg -ss <t> -i ref.mp4 -frames:v 1 f.jpg`.
+```bash
+python <pack>/tools/sound_probe.py ref.mp4 ref_sound --tags   # --tags downloads an AudioSet model once
+ffmpeg -i ref.mp4 -lavfi "showspectrumpic=s=1800x600:legend=1:fscale=log:scale=log" spec.png
+```
+
+It gives tempo, how tightly events sit on the 16th grid, each onset's class (kick/bass,
+bell/mallet, low pluck, hat/noise), notes and key, silences, what an AudioSet model hears per
+second, and how sound lines up with caption changes and motion spikes, against the chance level.
+
+## 2. Look at it, at full size
+
+Read `sheet.jpg` (left to right, two frames per second), `wave.png`, `spec.png` and the sound
+timeline. **Then extract at least three frames at full resolution and read 1:1 crops of a face,
+a gradient and a text block** (`ffmpeg -ss <t> -i ref.mp4 -frames:v 1 f.jpg`, then crop ~600 px).
+The rendering technique (pixel art, dithering, outlines, grain, cel shading) is invisible in a
+contact sheet: we once described a dithered pixel-art render as "soft clay 3D" from 216 px
+thumbnails and built the wrong look.
+
+Check whether the edit follows the music: divide the gaps between caption changes and the hard
+cut times by the beat length. Whole numbers (one card per bar, a cut on a downbeat) mean the
+picture is cut to a grid, and the new video should be built on the same grid.
 
 ## 3. Write `STYLE.md`
 
@@ -37,9 +56,13 @@ number that describes it:
 | Motion | Probe minimum and mean motion per second; longest still stretch (target: none over 1.5 s) |
 | On-screen text | Words per card, seconds per card, position, font character, highlight color and rule |
 | Visual language | Set, palette (hex), lighting, materials, how the abstract is shown (x-ray, overlays, props lighting up) |
-| Sound | Voice or not; music character and tempo; effects tied to visual events; loudness target |
+| Rendering | Technique seen at 1:1: pixel size, dithering, palette, outlines, shading style |
+| Sound | Voice or not; tempo and grid; key and notes; instrument classes and their shares; AudioSet tags; arrangement by bar; silences; loudness |
+| Sync | Share of caption changes and motion spikes with a sound within 50 ms, against chance; cards per bar |
 | Loop | Whether the end returns to the first frame, and the seam value |
 | What makes it work | Three sentences: why a viewer does not swipe |
 
 Close with **Targets for QA**: the numbers our render must meet (for example "no still stretch
-over 1.5 s, a text change every 2–3 s, loudness −14 ± 1 LUFS, loop seam under 0.03").
+over 1.5 s, a text change every 2–3 s, loudness −14 ± 1 LUFS, loop seam under 0.03", and for
+sound: tempo, grid share, the main notes, class shares, card-sync share, the AudioSet profile).
+Re-run both probes on our render and fill a side-by-side table: that table is the style distance.
