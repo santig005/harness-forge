@@ -37,6 +37,9 @@ You cannot hear it: say so. Measure instead: `python <pack>/tools/sound_probe.py
 gives tempo, grid share, classes, notes, card sync against chance and the AudioSet profile;
 compare each with the reference numbers in `STYLE.md`. Also check loudness and clipping.
 Captions that fade out before the beat read as late: swap them on the beat.
+When a sync check fails, read the spectrogram at that moment before touching anything: a missing onset
+can be a mix problem (a soft hit under noise) rather than a timing problem. Any change to a probe is re-validated
+on synthetic clicks and on the reference before its numbers are trusted.
 
 ## 4. First-time viewer
 

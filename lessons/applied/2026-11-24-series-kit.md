@@ -24,3 +24,13 @@ minutes of wall clock, against several hours for episode 2. The same grid then c
   melody after the cut) and only swapped instrument functions with the same signatures.
 - Change: none in the pack; a pattern for any series with more than one look.
 - Belongs in: project
+
+### Before changing the meter, look at the signal
+- What happened: three paper-wipe bars read "no sound on the card". The spectrogram showed the knock exactly on the
+  bar line. Two tool changes followed: SuperFlux onset detection (kept: steady noise no longer floods the onset
+  stream; clicks bias −0.1 ms, reference numbers unchanged) and a percentile threshold (reverted: it doubled false
+  onsets on the clicks). The remaining misses were a mix problem: a soft woodblock under a paper rustle. Moving the
+  rustle off the bar line and making the slap louder gave 15/15.
+- Change: qa skill — when a sync check fails, read the spectrogram at that time first; every change to a probe is
+  re-validated on the synthetic clicks and the reference before its numbers are trusted.
+- Belongs in: pack:video

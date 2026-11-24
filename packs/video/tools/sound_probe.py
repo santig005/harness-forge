@@ -75,13 +75,17 @@ def main():
     times = (np.arange(S.shape[0]) * HOP + N_FFT / 2) / SR
     L = np.log1p(100 * S)
 
-    # onset strength: positive spectral flux, overall and per band
-    flux = np.maximum(0, np.diff(L, axis=0))
+    # onset strength: SuperFlux-style positive flux (Böck & Widmer 2013): compare each frame with a frequency-max-
+    # filtered frame two hops back, so steady noise (paper rustle, rain) does not read as a stream of onsets
+    from scipy.ndimage import maximum_filter1d
+    ref = maximum_filter1d(L, size=3, axis=1)
+    flux = np.zeros((L.shape[0] - 1, L.shape[1]))
+    flux[1:] = np.maximum(0, L[2:] - ref[:-2])
     bands = {"low": freqs < 200, "mid": (freqs >= 200) & (freqs < 3000), "high": freqs >= 5000}
     env = flux.sum(axis=1)
     band_env = {k: flux[:, m].sum(axis=1) for k, m in bands.items()}
-    # onset times measured end to end (window + AAC priming) on synthetic clicks came out 31.6 ms early (sd 3.5)
-    env_t = times[1:] + 0.032
+    # calibrated end to end (window, SuperFlux lag, AAC priming) on synthetic clicks at known times
+    env_t = times[1:] + 0.024
 
     # peak picking with an adaptive threshold
     med = np.array([np.median(env[max(0, i - 20): i + 20]) for i in range(len(env))])
