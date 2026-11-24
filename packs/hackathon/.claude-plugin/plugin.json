@@ -1,0 +1,9 @@
+{
+  "name": "hackathon",
+  "version": "0.1.0",
+  "description": "Kickoff, ideation, checkpoints and pitch for hackathons and datathons, built from the event's own rules and rubric. Needs the dna plugin.",
+  "author": {
+    "name": "harness-forge maintainers"
+  },
+  "dependencies": ["dna"]
+}

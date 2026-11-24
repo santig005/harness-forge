@@ -1,0 +1,17 @@
+{
+  "pack": "hackathon",
+  "pack_version": "{{PACK_VERSION}}",
+  "generated_at": "{{ISO_TIMESTAMP_WITH_TZ}}",
+  "mode": "{{sprint|extended}}",
+  "data_rules": false,
+  "prebuilt_class": "{{tools_allowed|event_code_only|ambiguous}}",
+  "answers": {
+    "team": [],
+    "ai_tools": {},
+    "stack": "",
+    "target_prize": "",
+    "repo_language": "en",
+    "pitch_language": ""
+  },
+  "files": []
+}

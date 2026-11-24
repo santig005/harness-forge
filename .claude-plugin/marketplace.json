@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "harness-forge",
+  "description": "A shared DNA and per-project-type packs that set up an agent harness for a new project in minutes.",
+  "owner": {
+    "name": "harness-forge maintainers"
+  },
+  "plugins": [
+    {
+      "name": "dna",
+      "description": "Principles, skills and an independent reviewer shared by every pack: discover, decide, scope, verify, retro.",
+      "source": "./dna",
+      "category": "development"
+    },
+    {
+      "name": "hackathon",
+      "description": "Kickoff, ideation, checkpoints and pitch for hackathons and datathons, from the event's own rules and rubric.",
+      "source": "./packs/hackathon",
+      "category": "development"
+    }
+  ]
+}
