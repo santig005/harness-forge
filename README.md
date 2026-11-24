@@ -11,8 +11,9 @@ Codex, Cursor and other tools can read them too.
 |---|---|
 | [`dna`](dna/) | [Principles](dna/PRINCIPLES.md), `/dna:discover`, `/dna:decide`, `/dna:scope`, `/dna:verify`, `/dna:retro`, and an independent `reviewer` agent |
 | [`hackathon`](packs/hackathon/) | `/hackathon:kickoff`, `/hackathon:ideate`, `/hackathon:checkpoint`, `/hackathon:pitch`, and a `judge` agent that scores with the event's own rubric |
+| [`video`](packs/video/) | `/video:kickoff`, `/video:reference`, `/video:storyboard`, `/video:qa`, a `viewer` agent and a probe that measures any video |
 
-Coming next: a video pack, and the forge itself, which creates new packs and turns project
+Coming next: the forge itself, which creates new packs and turns project
 retros into reviewed improvements. See [docs/design.md](docs/design.md).
 
 ## Install

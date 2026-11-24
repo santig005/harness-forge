@@ -55,7 +55,8 @@ fixed characters vs news are questions in a future video pack, each switching on
    strategy-heavy 2-day hackathon, a technical, data-heavy 10-day datathon, and the
    incident-derived agent rules of a production app with real users.
 2. **Dry run:** a kickoff against a real event's published rules, timed.
-3. **Video pack**, from our code-animated shorts pipeline.
+3. **Video pack v0** (done, 2026-11-23): kickoff, reference, storyboard, qa, a `viewer` agent and
+   `tools/probe.py`. First real use: a no-voice philosophy short built from a reference reel.
 4. **Forge v0:** `/forge:new-pack` (interview and research a domain's checks, emit a pack that
    follows this design), tested by generating a mobile or IoT pack nobody wrote by hand.
 5. **Forge loops:** `/forge:harvest` (cluster inbox lessons, propose PRs) and `/forge:radar`

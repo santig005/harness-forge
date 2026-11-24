@@ -11,8 +11,9 @@ abierto SKILL.md, así que Codex, Cursor y otras herramientas también los leen.
 |---|---|
 | [`dna`](dna/) | [Principios](dna/PRINCIPLES.md), `/dna:discover`, `/dna:decide`, `/dna:scope`, `/dna:verify`, `/dna:retro` y un agente `reviewer` independiente |
 | [`hackathon`](packs/hackathon/) | `/hackathon:kickoff`, `/hackathon:ideate`, `/hackathon:checkpoint`, `/hackathon:pitch` y un agente `judge` que califica con la rúbrica del propio evento |
+| [`video`](packs/video/) | `/video:kickoff`, `/video:reference`, `/video:storyboard`, `/video:qa`, un agente `viewer` y un probe que mide cualquier video |
 
-Lo siguiente: un pack de video y el forge (el "papá"), que crea packs nuevos y convierte las
+Lo siguiente: el forge (el "papá"), que crea packs nuevos y convierte las
 retros de los proyectos en mejoras revisadas. Ver [docs/design.md](docs/design.md).
 
 ## Instalar

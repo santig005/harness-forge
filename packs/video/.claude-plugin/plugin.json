@@ -1,0 +1,9 @@
+{
+  "name": "video",
+  "version": "0.1.1",
+  "description": "Kickoff, reference analysis, storyboard and measured QA for short and long videos, made with code, AI generation or both. Needs the dna plugin.",
+  "author": {
+    "name": "harness-forge maintainers"
+  },
+  "dependencies": ["dna"]
+}
