@@ -29,8 +29,8 @@ the feature freeze, only fixes, polish and deliverables. Record each cut as a li
 
 ## 4. Pushed means on the remote
 
-Run `git fetch` and compare against the remote's main branch, not a local clone. A reviewer of
-the Open Payments results once judged a stale local clone and wrongly reported a README missing.
+Run `git fetch` and compare against the remote's main branch, not a local clone. We once
+reviewed a stale local clone and wrongly reported a README as missing.
 
 ## 5. Freeze mode (`/hackathon:checkpoint freeze`)
 
@@ -38,8 +38,8 @@ At the code freeze:
 
 - Everything the judges will see is on the remote main branch; the repo is public if required.
 - Record the last commit's time on the remote against the freeze time in `EVENT.md`.
-- **No commits after the freeze**, not even docs, unless the rules allow it. In Medellín, two
-  teams with strong projects pushed after the freeze, and an honest judging penalizes that.
+- **No commits after the freeze**, not even docs, unless the rules allow it. Commit times
+  are public in the git history, and an honest judging penalizes anything after the freeze.
 - `LIMITATIONS.md` names what does not work, in short lines.
 
 Update the status line at the top of `PLAN.md` and tell the team the next checkpoint and owner.

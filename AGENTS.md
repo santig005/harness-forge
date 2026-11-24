@@ -11,6 +11,9 @@ plugin per kind of project). Architecture and roadmap: `docs/design.md`.
 
 1. **Every rule cites its fact.** A new rule, check or question in a skill names the incident,
    measurement or source it came from (inline, or in the pack's README table). No fact, no rule.
+   This repo is public, so evidence is described generically ("a 10-day datathon", "a production
+   app with real users"): no private repo paths, no names of other teams or people, no event or
+   organizer data. Link a source only when it is public.
 2. **Thin beats complete.** A pack's generated `AGENTS.md` stays under about 80 lines; DNA plus
    one pack stays under about 15 skills. Prefer sharpening an existing skill to adding one.
 3. **Packs never generate product code.** They write process files and run official scaffolders

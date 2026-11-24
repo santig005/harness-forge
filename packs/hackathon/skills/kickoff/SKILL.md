@@ -24,8 +24,8 @@ dictionary). Fill `../../templates/EVENT.md` into the target folder. Rules:
   matters: the pre-built policy, the AI policy, the judging criteria and their scale.
 - Exact times with time zone: start, coding windows, code freeze, each submission deadline.
 - Anything the sources do not answer goes to "Open questions", not to a guess.
-- Record where official changes are announced (Discord, email, site). Deadlines move: the Open
-  Payments organizers moved the upload deadline from 12:00 to 11:00 two days before the event.
+- Record where official changes are announced (Discord, email, site). Deadlines move: at one
+  event the upload deadline moved an hour earlier two days before it started.
 
 ## 2. The pre-built gate
 
@@ -55,7 +55,7 @@ One batch of at most six questions, skipping anything the sources answered:
 
 - **Sprint** (event ≤ 48 h): trunk-based, push often, decisions as ledger lines, tests on the
   core flow only.
-- **Extended** (several days, like Factored's 10-day datathon): issues, one task per PR, a
+- **Extended** (several days, like a 10-day datathon): issues, one task per PR, a
   teammate's approval before merge, ADRs for real trade-offs, CI from day one.
 - **Data rules** (when question 6 is yes), in either mode: never commit organizer data; seal a
   held-out set and record only its hash; write metrics and gates in `EVAL.md` before looking at

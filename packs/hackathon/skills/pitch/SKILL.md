@@ -12,9 +12,8 @@ Writes `PITCH.md` in the project.
 ## 1. Headline check first
 
 Compare the one-sentence description against `RECON.md`. If it sits in a crowded theme, rewrite
-it to lead with the differentiator. In Medellín our repo headlined "credit history from sales",
-the most crowded corner of the event, while its real differentiators (NFC collection, income and
-bills in one statement) were buried.
+it to lead with the differentiator. We once headlined the most crowded
+corner of an event while the project's real differentiators were buried further down.
 
 ## 2. Structure, timed to the slot
 

@@ -51,14 +51,13 @@ fixed characters vs news are questions in a future video pack, each switching on
 
 ## Roadmap
 
-1. **DNA v0 and hackathon pack v0** (done, 2026-11-23). Sources: the Open Payments playbook
-   (strategy-heavy, 9 coding hours), the Factored repo (technical, data-heavy, 10 days) and
-   Mercampus's agent rules (incident-derived).
-2. **Dry run:** a kickoff against a real event's published rules (Yuno, or the next one), timed.
-3. **Video pack** from `Personal/video-studio`.
+1. **DNA v0 and hackathon pack v0** (done, 2026-11-23). Sources: our own projects — a
+   strategy-heavy 2-day hackathon, a technical, data-heavy 10-day datathon, and the
+   incident-derived agent rules of a production app with real users.
+2. **Dry run:** a kickoff against a real event's published rules, timed.
+3. **Video pack**, from our code-animated shorts pipeline.
 4. **Forge v0:** `/forge:new-pack` (interview and research a domain's checks, emit a pack that
-   follows this design), tested by generating a mobile or IoT pack nobody wrote by hand
-   (`Personal/Motion-Mvr`, `Personal/NFC-Tags`).
+   follows this design), tested by generating a mobile or IoT pack nobody wrote by hand.
 5. **Forge loops:** `/forge:harvest` (cluster inbox lessons, propose PRs) and `/forge:radar`
    (monthly scan of curated sources; a new practice enters only if it changes a concrete check or
    rule). Both open PRs; neither merges.
