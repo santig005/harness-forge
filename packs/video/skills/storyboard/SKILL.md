@@ -31,6 +31,7 @@ visuals and sound share one clock.
    the camera; a flying plank once read as an oar and the whole idea was lost.
 9. **In styles cut to a musical grid**, swap cards hard on the bar line and let props react on
    the beat (a squash per beat loops cleanly when the length is a whole number of beats).
+   No card holds longer than the rest; split a long final line into two cards.
 
 ## Format
 

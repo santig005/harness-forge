@@ -17,6 +17,12 @@ loop seam, contact sheet); `tools/sound_probe.py` measures the sound (tempo, 16t
 event classes, notes and key, silences, AudioSet tags with `--tags`, and sound-to-picture sync
 against chance). The same numbers describe a reference and check our render.
 
+## Series
+
+Write episodes 1 and 2 by hand; when starting episode 3, extract what they share into a series kit (cards,
+look switch, base score, an episode generator). Earlier, the kit guesses the wrong abstractions; later, every episode
+pays for the duplication.
+
 ## Where its rules come from
 
 | Rule | Source |
