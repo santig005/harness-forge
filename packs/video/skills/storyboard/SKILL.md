@@ -29,6 +29,8 @@ visuals and sound share one clock.
 8. **Make every change visible:** a replacement, count or transformation gets a marker the viewer
    can see (before/after color, a flash, a counter). Moving debris never crosses the subject toward
    the camera; a flying plank once read as an oar and the whole idea was lost.
+9. **In styles cut to a musical grid**, swap cards hard on the bar line and let props react on
+   the beat (a squash per beat loops cleanly when the length is a whole number of beats).
 
 ## Format
 

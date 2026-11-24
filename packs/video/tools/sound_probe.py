@@ -1,6 +1,6 @@
 """Break a video's sound into events and line them up with what happens on screen.
 
-usage: python sound_probe.py <video> [out_dir] [--tags]
+usage: python sound_probe.py <video> [out_dir] [--tags] [--cards=<storyboard json with cards[].t>]
 needs ffmpeg, numpy, matplotlib; --tags also needs `transformers` + torch (AudioSet tagger, downloads a model once)
 
 Writes <out_dir>/sound.json and timeline.png and prints a report:
@@ -80,7 +80,8 @@ def main():
     bands = {"low": freqs < 200, "mid": (freqs >= 200) & (freqs < 3000), "high": freqs >= 5000}
     env = flux.sum(axis=1)
     band_env = {k: flux[:, m].sum(axis=1) for k, m in bands.items()}
-    env_t = times[1:]
+    # onset times measured end to end (window + AAC priming) on synthetic clicks came out 31.6 ms early (sd 3.5)
+    env_t = times[1:] + 0.032
 
     # peak picking with an adaptive threshold
     med = np.array([np.median(env[max(0, i - 20): i + 20]) for i in range(len(env))])
@@ -185,6 +186,13 @@ def main():
 
     if "--tags" in sys.argv:
         report["tags_per_second"] = tag_seconds(x, dur)
+    cards_arg = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--cards=')), None)
+    if cards_arg:
+        # our own videos: check each planned card time against the sounds, no detection noise
+        planned = [c['t'] for c in json.loads(Path(cards_arg).read_text(encoding='utf-8'))['cards'] if c['t'] > 0]
+        offs = [float(ot[np.argmin(np.abs(ot - c))] - c) for c in planned]
+        report['planned_cards'] = [{'t': c, 'nearest_sound_ms': round(o * 1000)} for c, o in zip(planned, offs)]
+        report['planned_cards_with_sound'] = sum(abs(o) <= 0.05 for o in offs)
 
     (out / "sound.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     plot(out / "timeline.png", x, env_t, env, events, vis, dur, report.get("tags_per_second"))
@@ -197,6 +205,8 @@ def main():
     print(f"caption changes with a sound within 50 ms: {len(caption_hit)}/{len(vis['caption_changes'])}")
     print(f"motion spikes with a sound within 50 ms: {len(spike_hit)}/{len(vis['motion_spikes'])}")
     print(f"(by chance alone: {chance:.0%}); median gap between caption changes {report['caption_interval_s']} s = {report['caption_interval_s'] / beat if report['caption_interval_s'] else 0:.2f} beats")
+    if 'planned_cards' in report:
+        print(f"planned card changes with a sound within 50 ms: {report['planned_cards_with_sound']}/{len(report['planned_cards'])}")
     print(f"silences over 0.2 s: {silences or 'none'}")
     print(f"wrote {out / 'sound.json'} and timeline.png")
 

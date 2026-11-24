@@ -26,3 +26,17 @@ cut, key, grid share and loudness; card sync went from 25% to 61% (reference 78%
   Hard swaps on the beat: 11/18.
 - Change: qa skill note; storyboard swaps cards on the beat in grid-cut styles.
 - Belongs in: pack:video
+
+### Calibrate the measuring tool before trusting a bad number
+- What happened: card sync read 61%; synthetic clicks showed sound_probe placed onsets 31.6 ms early
+  (sd 3.5) and caption detection counted rolling digits and clocks behind the card. Corrected:
+  15/16 (94%), the same as the reference; planned cards 14/14.
+- Change: bias correction in sound_probe.py and a `--cards=<storyboard>` check of planned card
+  times, free of detection noise.
+- Belongs in: pack:video (tools)
+
+### Props that react to the beat give motion and sync at once
+- What happened: widening the opening dropped its motion to 0.003; a squash on every beat for the
+  faced clocks brought it back above the floor and matched the reference's reacting props.
+- Change: storyboard idea for grid-cut styles: give props a beat reaction (period = beat, so loops close).
+- Belongs in: pack:video
