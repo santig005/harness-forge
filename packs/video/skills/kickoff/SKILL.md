@@ -47,7 +47,10 @@ gap this series fills. Kill or adjust criteria are written before searching.
 - Characters: original only. A reference's style can be learned; its characters, logo, voice and
   footage are never copied.
 - Sound policy: where music and effects come from (CC0, a licence that allows this platform, or
-  made for the series) and that each one's source and licence goes into `CREDITS.txt`.
+  made for the series) and that each one's source and licence goes into `CREDITS.txt`. Search in
+  this order: a catalogue whose API returns the licence with each file, then a generator, never
+  ripped audio. A change of voice engine means checking the loudness chain again: a more natural
+  voice is more dynamic and mixes quieter through the same chain.
 - In a new repo: `AGENTS.md` (engine commands once they exist, hard rules: originality, facts with
   sources, not verified means not done) and `CLAUDE.md` with `@AGENTS.md`.
 - `.harness/manifest.json` with the pack version and the answers.

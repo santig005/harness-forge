@@ -10,7 +10,9 @@ Reads `BRIEF.md` and, if present, `STYLE.md`. Writes `STORYBOARD.md` and, for co
 machine-readable beat list the composition and the audio read (cue names and seconds), so
 visuals and sound share one clock. With a voice, that clock comes from the recorded track's word
 timestamps (`whisper --word_timestamps True`), not from the script: cards start on their words,
-and a visual reaction (expression, action) lands 0–3 frames before its word.
+and a visual reaction (expression, action) lands 0–3 frames before its word. Write voiced cues as
+`at: <word>` (or `<word>#n` for its n-th occurrence) and resolve them to seconds from the transcript at
+build time, so a new take of the voice does not break them.
 
 ## Rules
 
@@ -40,6 +42,9 @@ and a visual reaction (expression, action) lands 0–3 frames before its word.
     object carrying the eye across. A scene that has finished entering gets more story, not idle
     breathing. Leave 0.3–0.75 s of stillness between an action and its result: the action stops,
     the camera keeps a slow push-in, since a pixel-still span reads as a freeze.
+11. **In a series, differ from the last two episodes:** compare the new one with them on the series
+    kit's variable list (opening image, set, signature move, ending) and change at least half. The
+    fixed list (character, look, captions, end card) stays.
 
 ## Format
 

@@ -22,7 +22,9 @@ Compare against **Targets for QA** in `STYLE.md` and write a pass or fail per ta
 `QA.md`: still stretches, cadence (ones, twos or threes, as in the reference), loudness
 (−14 ± 1 LUFS for social platforms), true peak at or below −1.5 dBTP in stereo and in mono (AAC
 and phone speakers clip above it), loop seam, duration, no black or frozen frames that the
-storyboard did not ask for. Every pop the probe lists is a planned cut, flash or element meant to
+storyboard did not ask for. Loudness more than 1 LU low with a voice: report the voice stem's crest
+factor; a dynamic voice (~22 dB) stops a peak-limited normalisation short, so compress the voice
+first (about −22 dB threshold, 3:1), then gain and limit. Every pop the probe lists is a planned cut, flash or element meant to
 snap in; an unplanned one is a glitch or a camera key a few frames long.
 
 ## 2. Look
@@ -35,6 +37,8 @@ of its time:
   where the platform's interface sits), and never covers the thing it describes.
 - The visual at that moment shows what the card says.
 - Characters stay on model from beat to beat.
+- When `STYLE.md` states the look as limits, one frame read at 1:1 meets them (pixel size, palette,
+  dither), and the episode still matches the approved style frame.
 
 Stills rendered at a smaller scale predict the final only if every pixel-sized value (outline
 width, blur radius, grain) scales with the output height; check one still at final scale.
@@ -53,7 +57,7 @@ on synthetic clicks and on the reference before its numbers are trusted.
 
 With a voice, the words can be measured: `whisper out.mp4 --word_timestamps True --output_format json`,
 diff the transcript against the script, and name every card that appears before its word is spoken
-or after it ends.
+or after it ends. A cue anchored to a word the transcript does not contain fails.
 
 Close the section with the five riskiest timestamps (largest sync error, long sounds such as risers,
 the reveal, the loop seam) for a person to check with headphones, and leave them in `QA.md`.
