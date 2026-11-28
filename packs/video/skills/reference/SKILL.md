@@ -16,8 +16,10 @@ python <pack>/tools/probe.py ref.mp4 ref_probe
 ```
 
 `<pack>` is this plugin's folder (two levels above this skill). The probe gives duration, fps,
-hard cuts, average shot length, motion per second, still stretches over 1.5 s, the loop seam,
-loudness, a 2-fps contact sheet and a waveform.
+hard cuts, average shot length, motion per second, still stretches over 1.5 s, drawings per second
+(cadence), pops, the loop seam, loudness, a 2-fps contact sheet and a waveform. For a series,
+measure several videos of the reference channel and write the median and range, not one video's
+numbers. Mask burned-in captions before measuring colour or lines: their outlines read as ink.
 
 Then the sound, which is half the style:
 
@@ -30,13 +32,23 @@ It gives tempo, how tightly events sit on the 16th grid, each onset's class (kic
 bell/mallet, low pluck, hat/noise), notes and key, silences, what an AudioSet model hears per
 second, and how sound lines up with caption changes and motion spikes, against the chance level.
 
+When the reference has a voice, its syllables land in the onsets and blur tempo and grid. Split it
+first and probe the music stem as well as the mix:
+
+```bash
+ffmpeg -i ref.mp4 -vn ref.wav && demucs --two-stems=vocals ref.wav   # → separated/htdemucs/ref/no_vocals.wav
+python <pack>/tools/sound_probe.py separated/htdemucs/ref/no_vocals.wav ref_music
+```
+
 ## 2. Look at it, at full size
 
 Read `sheet.jpg` (left to right, two frames per second), `wave.png`, `spec.png` and the sound
 timeline. **Then extract at least three frames at full resolution and read 1:1 crops of a face,
 a gradient and a text block** (`ffmpeg -ss <t> -i ref.mp4 -frames:v 1 f.jpg`, then crop ~600 px).
 The rendering technique (pixel art, dithering, outlines, grain, cel shading) is invisible in a
-contact sheet: we once described a dithered pixel-art render as "soft clay 3D" from 216 px
+contact sheet, and so is the cadence: hand-made looks hold each drawing two or three frames, which the
+probe's drawings per second shows. A style named "stop-motion clay" was measured as smooth 3D animated on
+twos: the cadence carried most of the look. We once described a dithered pixel-art render as "soft clay 3D" from 216 px
 thumbnails and built the wrong look.
 
 Check whether the edit follows the music: divide the gaps between caption changes and the hard
@@ -56,7 +68,7 @@ number that describes it:
 | Motion | Probe minimum and mean motion per second; longest still stretch (target: none over 1.5 s) |
 | On-screen text | Words per card, seconds per card, position, font character, highlight color and rule |
 | Visual language | Set, palette (hex), lighting, materials, how the abstract is shown (x-ray, overlays, props lighting up) |
-| Rendering | Technique seen at 1:1: pixel size, dithering, palette, outlines, shading style |
+| Rendering | Technique seen at 1:1: pixel size, dithering, palette, outlines, shading style; cadence (drawings per second: on ones, twos or threes) |
 | Sound | Voice or not; tempo and grid; key and notes; instrument classes and their shares; AudioSet tags; arrangement by bar; silences; loudness |
 | Sync | Share of caption changes and motion spikes with a sound within 50 ms, against chance; cards per bar |
 | Loop | Whether the end returns to the first frame, and the seam value |

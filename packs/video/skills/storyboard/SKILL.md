@@ -8,7 +8,9 @@ argument-hint: <topic>
 
 Reads `BRIEF.md` and, if present, `STYLE.md`. Writes `STORYBOARD.md` and, for code engines, a
 machine-readable beat list the composition and the audio read (cue names and seconds), so
-visuals and sound share one clock.
+visuals and sound share one clock. With a voice, that clock comes from the recorded track's word
+timestamps (`whisper --word_timestamps True`), not from the script: cards start on their words,
+and a visual reaction (expression, action) lands 0–3 frames before its word.
 
 ## Rules
 
@@ -26,12 +28,18 @@ visuals and sound share one clock.
    (a held breath before the turn).
 7. **End on the first frame** when the platform rewards loops, with the call to action just before.
    Every animated value (pose, light, sky, props) returns to its opening value, not only the camera.
+   A sound that rings past the last frame is mixed back onto the start, so the seam does not click.
 8. **Make every change visible:** a replacement, count or transformation gets a marker the viewer
    can see (before/after color, a flash, a counter). Moving debris never crosses the subject toward
    the camera; a flying plank once read as an oar and the whole idea was lost.
 9. **In styles cut to a musical grid**, swap cards hard on the bar line and let props react on
    the beat (a squash per beat loops cleanly when the length is a whole number of beats).
-   No card holds longer than the rest; split a long final line into two cards.
+   No card holds longer than the rest; split a long final line into two cards. At most three
+   whole-frame hits (shake, flash, camera punch) per video; on other beats only elements react.
+10. **Cut mid-motion:** both sides of a cut move along the same axis and direction, ideally with one
+    object carrying the eye across. A scene that has finished entering gets more story, not idle
+    breathing. Leave 0.3–0.75 s of stillness between an action and its result: the action stops,
+    the camera keeps a slow push-in, since a pixel-still span reads as a freeze.
 
 ## Format
 

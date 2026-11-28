@@ -23,7 +23,7 @@ video is judged against the same decisions instead of taste of the day.
 |---|---|
 | Platform and aspect (Reels/TikTok/Shorts 9:16, YouTube 16:9) | Safe zones, length, loop |
 | Length and pace (15–60 s short, 3–15 min long) | Beats per video, card timing |
-| Look: 2D, 3D, mixed; one set or many | What the engine must build |
+| Look: 2D, 3D, mixed; one set or many | What the engine must build. Undecided: render one beat in 3–4 looks with the same timing and choose from the frames |
 | Characters: fixed cast, narrator, or none | Character bible and consistency checks |
 | Topic type: evergreen, news, stories, explainers | News and facts switch on source checks |
 | Sound: voice, or music and effects only | Timing source (voice timeline vs beat sheet) |
@@ -46,6 +46,8 @@ gap this series fills. Kill or adjust criteria are written before searching.
   fact was checked.
 - Characters: original only. A reference's style can be learned; its characters, logo, voice and
   footage are never copied.
+- Sound policy: where music and effects come from (CC0, a licence that allows this platform, or
+  made for the series) and that each one's source and licence goes into `CREDITS.txt`.
 - In a new repo: `AGENTS.md` (engine commands once they exist, hard rules: originality, facts with
   sources, not verified means not done) and `CLAUDE.md` with `@AGENTS.md`.
 - `.harness/manifest.json` with the pack version and the answers.

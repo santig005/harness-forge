@@ -1,4 +1,4 @@
-"""Measure a video: format, hard cuts, loudness, motion over time, still stretches, loop seam, contact sheet.
+"""Measure a video: format, hard cuts, loudness, motion over time, still stretches, cadence, pops, loop seam, contact sheet.
 
 usage: python probe.py <video> [out_dir]    (needs ffmpeg/ffprobe on PATH, numpy)
 writes <out_dir>/probe.json, sheet.jpg (2 fps), wave.png, and prints a short report.
@@ -31,6 +31,77 @@ def frames(path, fps):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale={W}:{H},format=gray", "-f", "rawvideo", "-"],
                          capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32) / 255
+
+
+def cadence(path):
+    """Drawings per second: frames that differ from the previous one, at the file's own frame rate.
+
+    Hand-made looks hold each drawing for two or three frames; a contact sheet cannot show it. Duplicates added
+    by a frame-rate change (24 -> 30 adds one in five) are counted as holds too, so read the number, not the fps.
+    Measured per tile (4 x 6) and read from the tiles that move most, usually the subject: a background drifting
+    on ones would otherwise hide a character on twos. Seconds where nothing moves are skipped.
+    """
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"scale={W}:{H},format=gray", "-f", "rawvideo", "-"],
+                         stdout=subprocess.PIPE)
+    size, prev, diffs = W * H, None, []
+    while len(buf := p.stdout.read(size)) == size:
+        cur = np.frombuffer(buf, np.uint8).reshape(H, W)[:168].astype(np.int16)
+        if prev is not None:
+            diffs.append(np.abs(cur - prev).reshape(6, 28, 4, 24).mean(axis=(1, 3)).ravel() / 255)
+        prev = cur
+    p.wait()
+    return np.array(diffs)  # frames-1 x 24 tiles
+
+
+def drawings_per_second(diffs, fps):
+    per_second, step = [], int(round(fps))
+    for i in range(0, len(diffs), step):
+        win = diffs[i: i + step]
+        if len(win) < step / 2:
+            break
+        top = np.percentile(win, 90, axis=0)  # per tile
+        moving = top >= 0.002
+        if not moving.any():  # nothing moved this second
+            per_second.append(None)
+            continue
+        lead = moving & (top >= 0.3 * top.max())  # the tiles that move most; faint background drift falls out
+        changed = (win[:, lead] > np.maximum(0.0004, 0.08 * top[lead])).any(axis=1)  # a frame changes if any lead tile does
+        per_second.append(float(changed.sum()) * fps / len(win))
+    moving = [v for v in per_second if v is not None]
+    return (round(float(np.median(moving)), 1) if moving else None), [None if v is None else round(v) for v in per_second]
+
+
+def cadence_label(dps):
+    if dps is None:
+        return "no motion"
+    return "ones" if dps >= 20 else "twos" if dps >= 11 else "threes" if dps >= 7 else "fours or slower"
+
+
+def pops(diffs, fps, hard_cuts):
+    """Jumps far bigger than the motion around them: a prop flashing in for a frame, a camera key a few frames long.
+
+    Compared with the upper quartile of the frames that changed within +-8 frames, so animation on twos (every other
+    diff near zero) or over a drifting background does not flag every drawing. Hard cuts are left out; flagged frames
+    within 4 frames of each other are one event [start, end]. Planned flashes and transitions are not known here,
+    so check the list against the storyboard.
+    """
+    frame = diffs.mean(axis=1)
+    flagged = []
+    for i, d in enumerate(frame):
+        t = (i + 1) / fps  # time of the frame that arrives with this change
+        if any(abs(t - c) <= 1.5 / fps for c in hard_cuts):
+            continue
+        near = np.concatenate([frame[max(0, i - 8): i], frame[i + 1: i + 9]])
+        near = near[near > 0.0004]
+        if len(near) >= 4 and d > 3 * np.percentile(near, 75) + 0.004:
+            flagged.append(t)
+    events = []
+    for t in flagged:
+        if events and t - events[-1][1] <= 4 / fps:
+            events[-1][1] = t
+        else:
+            events.append([t, t])
+    return [[round(a, 2), round(b, 2)] for a, b in events]
 
 
 def cuts(path):
@@ -66,6 +137,9 @@ def main():
             start = None
 
     c = cuts(src)
+    tile_diffs = cadence(src)
+    dps, dps_per_second = drawings_per_second(tile_diffs, info["fps"])
+    pop_times = pops(tile_diffs, info["fps"], c)
     report = {
         **info,
         "hard_cuts": c,
@@ -73,6 +147,10 @@ def main():
         "motion_mean": round(float(diff.mean()), 4),
         "motion_per_second": [round(float(smooth[i: i + 10].mean()), 4) for i in range(0, len(smooth), 10)],
         "still_stretches_over_1_5s": stretches,
+        "drawings_per_second": dps,  # median over seconds with motion
+        "cadence": cadence_label(dps),
+        "drawings_per_second_by_second": dps_per_second,  # None = nothing moved; a change marks a new look or a held pose
+        "pops": pop_times,  # seconds; unplanned ones are glitches or snapped camera keys
         "loop_seam_diff": round(float(np.abs(f[0] - f[-1]).mean()), 4),  # ~0 means last frame matches the first
         **(loudness(src) if info["has_audio"] else {}),
     }
@@ -84,6 +162,8 @@ def main():
     print(f"{src.name}: {info['width']}x{info['height']} {info['fps']:.0f} fps, {info['duration']:.1f} s")
     print(f"hard cuts: {len(c)} {c}  (avg shot {report['avg_shot_seconds']} s)")
     print(f"motion mean {report['motion_mean']}, still stretches >1.5 s: {stretches or 'none'}")
+    print(f"drawings per second {dps} at {info['fps']:.0f} fps ({cadence_label(dps)}); by second {dps_per_second}")
+    print(f"pops (one-frame jumps outside hard cuts): {pop_times or 'none'}")
     print(f"loop seam diff {report['loop_seam_diff']} (under ~0.02 reads as a seamless loop)")
     if info["has_audio"]:
         print(f"loudness {report.get('integrated_lufs')} LUFS, range {report.get('range_lu')} LU")
