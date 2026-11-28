@@ -68,7 +68,7 @@ number that describes it:
 | Motion | Probe minimum and mean motion per second; longest still stretch (target: none over 1.5 s) |
 | On-screen text | Words per card, seconds per card, position, font character, highlight color and rule |
 | Visual language | Set, palette (hex), lighting, materials, how the abstract is shown (x-ray, overlays, props lighting up) |
-| Rendering | Technique seen at 1:1: pixel size, dithering, palette, outlines, shading style; cadence (drawings per second: on ones, twos or threes) |
+| Rendering | Technique seen at 1:1: pixel size, dithering, palette, outlines, shading style; cadence (drawings per second: on ones, twos or threes). When the look allows, write it as limits QA can check: internal resolution and filter, polygon or texel budget, palette size, dither. Limits apply to geometry; a face stays a clean texture drawn flat |
 | Sound | Voice or not; tempo and grid; key and notes; instrument classes and their shares; AudioSet tags; arrangement by bar; silences; loudness |
 | Sync | Share of caption changes and motion spikes with a sound within 50 ms, against chance; cards per bar |
 | Loop | Whether the end returns to the first frame, and the seam value |
@@ -78,3 +78,7 @@ Close with **Targets for QA**: the numbers our render must meet (for example "no
 over 1.5 s, a text change every 2–3 s, loudness −14 ± 1 LUFS, loop seam under 0.03", and for
 sound: tempo, grid share, the main notes, class shares, card-sync share, the AudioSet profile).
 Re-run both probes on our render and fill a side-by-side table: that table is the style distance.
+
+Once a look is approved, add a **Decisions** table (section, reference, ours, why) for every place we
+chose to differ, and save the approved frame next to `STYLE.md` (`style-frame.png`). Later episodes
+are checked against both, not against a memory of the reference.

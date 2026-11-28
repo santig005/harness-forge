@@ -22,7 +22,9 @@ when a video has a voice: `openai-whisper` (word timestamps) and `demucs` (split
 
 Write episodes 1 and 2 by hand; when starting episode 3, extract what they share into a series kit (cards,
 look switch, base score, an episode generator). Earlier, the kit guesses the wrong abstractions; later, every episode
-pays for the duplication.
+pays for the duplication. The kit also lists what an episode may vary (opening image, set, signature move, ending)
+and what it may not (character, look, counter, captions, end card), so storyboard can check each new episode against
+the last two.
 
 ## Where its rules come from
 
@@ -54,3 +56,9 @@ pays for the duplication.
 | Pixel-sized values scale with output height; one still at final scale | Same skill: stills at 0.5× and a final at 1.33× disagree when outline width or blur do not scale |
 | The mix is the MP4's first audio track | Same skill: Remotion writes a silent audio track, so the mux maps the mix explicitly |
 | The viewer names misreadings | Same skill's verifier: a one-rope swing read as a hanging, a flag as another country's, a cut-off bush as a ball |
+| Compress a dynamic voice before the loudness pass; recheck loudness when the voice engine changes | Our first episode with a commercial neural voice mixed to −15.5 LUFS (voice crest ~22 dB) through a chain that gave −14.4 with the free voice; −22 dB / 3:1 on the voice reached −14.0 (`lessons/applied/2026-11-27-dynamic-tts-loudness.md`) |
+| Each episode differs from the last two on the kit's variable list | A mascot series where two episodes shared a kitchen and two opened on a calm wide shot; 55.8 % stayed on one of them against a 70 % reference (`lessons/applied/2026-11-27-reels-scan-4.md`) |
+| Look written as measurable limits; the face stays a flat texture | A public reel stating a look as six numbered limits; on our own mascot the literal limits scored below the smooth baseline (5.5/5 vs 7/6) and beat it (8.5/8) once the face was a flat texture (`lessons/applied/2026-11-26-reels-scan-3.md`) |
+| Voiced cues anchored to words, not seconds | A public open-source shorts tool keys each cue to a script word; every re-recorded take of our voice moved all the cue times (same lesson) |
+| Sound sources: licensed catalogue, then generated, never ripped | A public reel on sound tools for agents: a catalogue API returning the licence per file fills `CREDITS.txt` without guessing (same lesson) |
+| Decisions table and approved style frame beside `STYLE.md` | A public film toolbox that keeps a user's style as its fixed rules, a table of decisions against the base, and the approved frame (same lesson as the series row) |

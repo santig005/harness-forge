@@ -1,5 +1,7 @@
 # A more natural TTS voice broke the loudness target (2026-11-27)
 
+Applied in pack video 0.6.0: qa (crest factor, compress first) and kickoff (recheck loudness on a voice change).
+
 ## Lessons
 
 ### Compress a dynamic voice before the loudness pass
