@@ -27,6 +27,8 @@ plugin per kind of project). Architecture and roadmap: `docs/design.md`.
 
 ## Checks before a PR
 
+- `python scripts/check.py` passes; CI runs it on every PR. It checks
+  manifests, frontmatter, and the paths and `/plugin:skill` commands the docs mention.
 - `claude plugin validate .` passes for the marketplace, and `claude plugin validate <plugin dir>`
   for each plugin touched.
 - Every skill has `name` and `description` frontmatter; the description says when to use it.
